@@ -241,17 +241,16 @@ def db():
         connection.close()
 def init_db() -> None:
     with db() as conn:
-        
-conn.execute("PRAGMA journal_mode = WAL")
-conn.executescript(
-"""
-CREATE TABLE IF NOT EXISTS users (
-user_id INTEGER PRIMARY KEY,
-language TEXT NOT NULL DEFAULT 'en',
-display_name TEXT NOT NULL DEFAULT '',
-interests TEXT NOT NULL DEFAULT '',
-created_at TEXT NOT NULL
-);
+        conn.execute("PRAGMA journal_mode = WAL")
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY,
+                language TEXT NOT NULL DEFAULT 'en',
+                display_name TEXT NOT NULL DEFAULT '',
+                interests TEXT NOT NULL DEFAULT '',
+                created_at TEXT NOT NULL
+            );
 
 CREATE TABLE IF NOT EXISTS blocks (  
             blocker_id INTEGER NOT NULL,  
