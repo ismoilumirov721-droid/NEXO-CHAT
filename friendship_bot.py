@@ -231,15 +231,16 @@ TEXT = {
 
 @contextmanager
 def db():
-connection = sqlite3.connect(DB_PATH, timeout=10)
-connection.row_factory = sqlite3.Row
-try:
-connection.execute("PRAGMA foreign_keys = ON")
-yield connection
-connection.commit()
-finally:
-connection.close()
-
+@contextmanager
+def db():
+    connection = sqlite3.connect(DB_PATH, timeout=10)
+    connection.row_factory = sqlite3.Row
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+        yield connection
+        connection.commit()
+    finally:
+        connection.close()
 def init_db() -> None:
 with db() as conn:
 conn.execute("PRAGMA journal_mode = WAL")
