@@ -122,17 +122,17 @@ TEXT = {
 "bad_language": "Choose a language: en, uz, or ru.",
 "bad_duration": "Use /mute <minutes> as a reply (1–10080 minutes).",
 "target_missing": "I couldn't identify the member from that reply.",
-"group_only": "Use this command in the community group.",
+
 },
 "group_only": "Use this command in the community group.",
 },
 "ru": {
-"welcome": (
+"welcome": )
 "Добро пожаловать в NEXO CHAT — модерируемое сообщество для дружеского общения. "
 "Здесь нет знакомств для романтических отношений, подбора пар и личных сообщений "
 "между участниками. Общайтесь в тематических групповых чатах.\n\n"
 "Настройте профиль командами /setname и /setinterests. "
-"Список команд: /help."
+"Список команд: /help." )
 "cannot_self": "Нельзя применить это действие к себе.",
 "blocked": "Блокировка сохранена. Бот будет удалять прямые ответы между вами и этим участником, когда сможет их определить.",
 "unblocked": "Блокировка снята.",
