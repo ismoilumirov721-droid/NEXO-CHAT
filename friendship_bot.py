@@ -76,13 +76,13 @@ TEXT = {
 "private_only": "Please use this command in a private chat with the bot.",
 "saved": "Saved.",
 "profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
-  set up yet. Use /setname and /setinterests.",
+  
 
 
 
-    raise RuntimeError(f"Invalid TOPICS_JSON: {exc}") from exc
+    
 TEXT = {
-    "en": {r profile\nName: {name}\nInterests: {interests}\nLanguage: {language}",
+    "en": {"profile": "Your profile\nName: {name}\nInterests: {interests}\nLanguage: {language}",
 "topics": "Community topics:\n{topics}\n\nUse the community group to join a discussion.",
 "no_topics": "No discussion topics are configured yet.",
 "need_group": "This command is used in the configured community group.",
@@ -124,6 +124,8 @@ TEXT = {
 "target_missing": "I couldn't identify the member from that reply.",
 "group_only": "Use this command in the community group.",
 },
+"group_only": "Use this command in the community group.",
+},
 "ru": {
 "welcome": (
 "Добро пожаловать в NEXO CHAT — модерируемое сообщество для дружеского общения. "
@@ -131,22 +133,13 @@ TEXT = {
 "между участниками. Общайтесь в тематических групповых чатах.\n\n"
 "Настройте профиль командами /setname и /setinterests. "
 "Список команд: /help."
-),
-"private_only": "Используйте эту команду в личном чате с ботом.",
-"saved": "Сохранено.",
-"profile_empty": "Профиль ещё не заполнен. Используйте /setname и /setinterests.",
-"profile": "Ваш профиль\nИмя: {name}\nИнтересы: {interests}\nЯзык: {language}",
-"topics": "Темы сообщества:\n{topics}\n\nОткройте группу сообщества, чтобы участвовать.",
-"no_topics": "Темы для обсуждения пока не настроены.",
-"need_group": "Эта команда используется в настроенной группе сообщества.",
-"reply_required": "Ответьте на сообщение участника, чтобы использовать эту команду.",
 "cannot_self": "Нельзя применить это действие к себе.",
 "blocked": "Блокировка сохранена. Бот будет удалять прямые ответы между вами и этим участником, когда сможет их определить.",
 "unblocked": "Блокировка снята.",
 "reported": "Жалоба отправлена модераторам. Спасибо.",
 "report_admin": "Новая жалоба. ID автора: {reporter}; ID участника: {target}; чат: {chat}; сообщение: {message}. Проверьте группу.",
 "deleted": "Ваш профиль и сохранённые ботом данные удалены.",
-"help": (
+"help": ("Знакомства, подбор пар и личные сообщения между участниками запрещены."
 "Команды:\n"
 "/profile — посмотреть профиль в личном чате\n"
 "/setname <имя> — задать отображаемое имя\n"
