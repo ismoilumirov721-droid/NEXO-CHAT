@@ -76,13 +76,12 @@ TEXT = {
 "private_only": "Please use this command in a private chat with the bot.",
 "saved": "Saved.",
 "profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
-  
+"profile": "Your profile\nName: {name}\nInterests: {interests}\nLanguage: {language}",
 
 
 
     
-TEXT = {
-    "en": {"profile": "Your profile\nName: {name}\nInterests: {interests}\nLanguage: {language}",
+
 "topics": "Community topics:\n{topics}\n\nUse the community group to join a discussion.",
 "no_topics": "No discussion topics are configured yet.",
 "need_group": "This command is used in the configured community group.",
@@ -123,7 +122,7 @@ TEXT = {
 "bad_duration": "Use /mute <minutes> as a reply (1–10080 minutes).",
 "target_missing": "I couldn't identify the member from that reply.",
 
-},
+
 "group_only": "Use this command in the community group.",
 },
 "ru": {
@@ -138,13 +137,13 @@ TEXT = {
 
 
 
-"cannot_self": "Нельзя применить это действие к себе.",
+
 "blocked": "Блокировка сохранена. Бот будет удалять прямые ответы между вами и этим участником, когда сможет их определить.",
 "unblocked": "Блокировка снята.",
 "reported": "Жалоба отправлена модераторам. Спасибо.",
 "report_admin": "Новая жалоба. ID автора: {reporter}; ID участника: {target}; чат: {chat}; сообщение: {message}. Проверьте группу.",
 "deleted": "Ваш профиль и сохранённые ботом данные удалены.",
-"help": ("Знакомства, подбор пар и личные сообщения между участниками запрещены."
+"help": (
 "Команды:\n"
 "/profile — посмотреть профиль в личном чате\n"
 "/setname <имя> — задать отображаемое имя\n"
