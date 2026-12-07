@@ -75,7 +75,7 @@ TEXT = {
 ),
 "private_only": "Please use this command in a private chat with the bot.",
 "saved": "Saved.",
-"profile_empty": "Your profile is not
+"profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
   set up yet. Use /setname and /setinterests.",
 
 
