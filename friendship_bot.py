@@ -77,7 +77,7 @@ TEXT = {
 "saved": "Saved.",
 "profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
 
-  raise   raise RuntimeError(f"Invalid TOPICS_JSON: {exc}") from exc
+  
 try:
     raw_topics = json.loads(os.getenv("TOPICS_JSON", "{}"))
     if not isinstance(raw_topics, dict):
