@@ -74,9 +74,9 @@ TEXT = {
 "Use /help to see commands."
 ),
 "private_only": "Please use this command in a private chat with the bot.",
-"saved": "Saved.",profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
-
-  
+"saved": "Saved.",
+"profile_empty": "Your profile is not
+  set up yet. Use /setname and /setinterests.",
 
 
 
