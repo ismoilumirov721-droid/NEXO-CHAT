@@ -74,16 +74,12 @@ TEXT = {
 "Use /help to see commands."
 ),
 "private_only": "Please use this command in a private chat with the bot.",
-"saved": "Saved.",
-"profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
+"saved": "Saved.",profile_empty": "Your profile is not set up yet. Use /setname and /setinterests.",
 
   
-try:
-    raw_topics = json.loads(os.getenv("TOPICS_JSON", "{}"))
-    if not isinstance(raw_topics, dict):
-        raise ValueError("TOPICS_JSON must be a JSON object")
-    TOPICS = {str(name): int(thread_id) for name, thread_id in raw_topics.items()}
-except (json.JSONDecodeError, TypeError, ValueError) as exc:
+
+
+
     raise RuntimeError(f"Invalid TOPICS_JSON: {exc}") from exc
 TEXT = {
     "en": {r profile\nName: {name}\nInterests: {interests}\nLanguage: {language}",
