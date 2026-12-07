@@ -240,7 +240,7 @@ def db():
     finally:
         connection.close()
 def init_db() -> None:
-with db() as conn:
+    with db() as conn:
 conn.execute("PRAGMA journal_mode = WAL")
 conn.executescript(
 """
