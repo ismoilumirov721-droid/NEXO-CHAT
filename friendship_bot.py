@@ -231,8 +231,6 @@ TEXT = {
 
 @contextmanager
 def db():
-@contextmanager
-def db():
     connection = sqlite3.connect(DB_PATH, timeout=10)
     connection.row_factory = sqlite3.Row
     try:
