@@ -63,10 +63,9 @@ except (json.JSONDecodeError, TypeError, ValueError) as exc:
 
 TEXT = {
     "en": {
-raise RuntimeError(f"Invalid TOPICS_JSON: {exc}") from exc
 
-TEXT = {
-"en": {
+
+
 "welcome": (
 "Welcome to NEXO CHAT, a moderated friendship community. "
 "There is no dating, romantic matching, or private messaging "
