@@ -294,7 +294,7 @@ def tr(user_id: int, key: str, **kwargs) -> str:
 
 def ensure_user(user_id: int) -> None:
     with db() as conn:
-        conn.execute(
+        conn.execute()
 "INSERT OR IGNORE INTO users (user_id, created_at) VALUES (?, ?)",
 (user_id, now_iso()),
 def is_admin(user_id: int) -> bool:
