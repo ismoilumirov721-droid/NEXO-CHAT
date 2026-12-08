@@ -306,9 +306,9 @@ def is_community_group(chat_id: int) -> bool:
     return bool(COMMUNITY_CHAT_ID) and chat_id == COMMUNITY_CHAT_ID
 
 def replied_user(update: Update) -> Optional[int]:
-message = update.effective_message
+    message = update.effective_message
 reply = message.reply_to_message if message else None
-if not reply or not reply.from_user or reply.from_user.is_bot:
+    if not reply or not reply.from_user or reply.from_user.is_bot:
     return None
     return reply.from_user.id
 
@@ -322,7 +322,7 @@ message = update.effective_message
 if not user or not message:
     return
 ensure_user(user.id)
-await message.reply_text(tr(user.id, "welcome"))
+        await message.reply_text(tr(user.id, "welcome"))
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 user = update.effective_user
