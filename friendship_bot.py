@@ -277,9 +277,8 @@ CREATE TABLE IF NOT EXISTS blocks (
         );  
         """  
     )
-
 def now_iso() -> str:
-return datetime.now(timezone.utc).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 def get_language(user_id: int) -> str:
 with db() as conn:
