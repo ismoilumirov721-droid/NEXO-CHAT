@@ -282,13 +282,11 @@ def now_iso() -> str:
 
 def get_language(user_id: int) -> str:
     with db() as conn:
-         row = conn.execute(
-             "SELECT language FROM users 
-WHERE user_id = ?", 
-                         (user_id,)
+        row = conn.execute(
+            "SELECT language FROM users WHERE user_id = ?",
+            (user_id,)
         ).fetchone()
-    return row["language"] if row else 
-"en"
+    return row["language"] if row else "en"
 
 def tr(user_id: int, key: str, **kwargs) -> str:
 language = get_language(user_id)
