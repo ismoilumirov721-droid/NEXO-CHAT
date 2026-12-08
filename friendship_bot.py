@@ -289,8 +289,8 @@ def get_language(user_id: int) -> str:
     return row["language"] if row else "en"
 
 def tr(user_id: int, key: str, **kwargs) -> str:
-language = get_language(user_id)
-return TEXT.get(language, TEXT["en"])[key].format(**kwargs)
+    language = get_language(user_id)
+    return TEXT.get(language, TEXT["en"])[key].format(**kwargs)
 
 def ensure_user(user_id: int) -> None:
 with db() as conn:
