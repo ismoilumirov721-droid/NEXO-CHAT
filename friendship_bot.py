@@ -300,7 +300,7 @@ def ensure_user(user_id: int) -> None:
 )
 
 def is_admin(user_id: int) -> bool:
-return user_id in ADMIN_IDS
+    return user_id in ADMIN_IDS
 
 def is_community_group(chat_id: int) -> bool:
 return bool(COMMUNITY_CHAT_ID) and chat_id == COMMUNITY_CHAT_ID
