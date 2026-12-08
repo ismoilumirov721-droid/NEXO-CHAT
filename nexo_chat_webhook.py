@@ -300,7 +300,10 @@ async def private_message_guard(update: Update, context: ContextTypes.DEFAULT_TY
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     logger.error("Unhandled update error: %s", context.error)
 
-
+async def chatid_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    chat = update.effective_chat
+    if chat is not None:
+        await update.effective_message.reply_text(f"Guruh ID: {chat.id}")
 def main() -> None:
     if not BOT_TOKEN:
         raise RuntimeError("BOT_TOKEN environment variable is missing.")
@@ -313,6 +316,7 @@ def main() -> None:
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("id", chatid_command))      
     app.add_handler(CommandHandler("rules", rules_command))
     app.add_handler(CommandHandler("profile", profile_command))
     app.add_handler(CommandHandler("setname", setname_command))
