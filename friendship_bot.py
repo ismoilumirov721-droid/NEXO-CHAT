@@ -318,9 +318,10 @@ async def private_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bo
     return bool(message and message.chat.type == ChatType.PRIVATE)
 
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    user = update.effective_user(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-user = update.effective_user
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: 
+context: ContextTypes.DEFAULT_TYPE) -> 
+None:
+    user = update.effective_user
 message = update.effective_message
 if not user or not message:
     return
