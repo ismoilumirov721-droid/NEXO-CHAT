@@ -297,26 +297,29 @@ def ensure_user(user_id: int) -> None:
         conn.execute(
 "INSERT OR IGNORE INTO users (user_id, created_at) VALUES (?, ?)",
 (user_id, now_iso()),
-)
-
 def is_admin(user_id: int) -> bool:
     return user_id in ADMIN_IDS
+
 
 def is_community_group(chat_id: int) -> bool:
     return bool(COMMUNITY_CHAT_ID) and chat_id == COMMUNITY_CHAT_ID
 
+
 def replied_user(update: Update) -> Optional[int]:
     message = update.effective_message
-reply = message.reply_to_message if message else None 
-   if not reply or not reply.from_user or reply.from_user.is_bot:
-    return None
+    reply = message.reply_to_message if message else None
+    if not reply or not reply.from_user or reply.from_user.is_bot:
+        return None
     return reply.from_user.id
 
-async def private_only(update: Update) -> bool:
-message = update.effective_message
+
+async def private_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool:
+    message = update.effective_message
     return bool(message and message.chat.type == ChatType.PRIVATE)
 
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    user = update.effective_user(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
