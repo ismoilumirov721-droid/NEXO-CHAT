@@ -281,7 +281,7 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 def get_language(user_id: int) -> str:
-with db() as conn:
+    with db() as conn:
 row = conn.execute(
 "SELECT language FROM users WHERE user_id = ?", (user_id,)
 ).fetchone()
