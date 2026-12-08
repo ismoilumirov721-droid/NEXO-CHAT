@@ -293,8 +293,8 @@ def tr(user_id: int, key: str, **kwargs) -> str:
     return TEXT.get(language, TEXT["en"])[key].format(**kwargs)
 
 def ensure_user(user_id: int) -> None:
-with db() as conn:
-conn.execute(
+    with db() as conn:
+        conn.execute(
 "INSERT OR IGNORE INTO users (user_id, created_at) VALUES (?, ?)",
 (user_id, now_iso()),
 )
