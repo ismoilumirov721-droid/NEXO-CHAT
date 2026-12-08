@@ -303,24 +303,24 @@ def is_admin(user_id: int) -> bool:
     return user_id in ADMIN_IDS
 
 def is_community_group(chat_id: int) -> bool:
-return bool(COMMUNITY_CHAT_ID) and chat_id == COMMUNITY_CHAT_ID
+    return bool(COMMUNITY_CHAT_ID) and chat_id == COMMUNITY_CHAT_ID
 
 def replied_user(update: Update) -> Optional[int]:
 message = update.effective_message
 reply = message.reply_to_message if message else None
 if not reply or not reply.from_user or reply.from_user.is_bot:
-return None
-return reply.from_user.id
+    return None
+    return reply.from_user.id
 
 async def private_only(update: Update) -> bool:
 message = update.effective_message
-return bool(message and message.chat.type == ChatType.PRIVATE)
+    return bool(message and message.chat.type == ChatType.PRIVATE)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 ensure_user(user.id)
 await message.reply_text(tr(user.id, "welcome"))
 
@@ -340,10 +340,10 @@ async def profile_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if message.chat.type != ChatType.PRIVATE:
 await message.reply_text(tr(user.id, "private_only"))
-return
+    return
 
 with db() as conn:  
     row = conn.execute(  
@@ -369,10 +369,10 @@ async def setname_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if message.chat.type != ChatType.PRIVATE:
 await message.reply_text(tr(user.id, "private_only"))
-return
+    return
 
 name = " ".join(context.args).strip()  
 if not 1 <= len(name) <= 40:  
@@ -390,10 +390,10 @@ update: Update, context: ContextTypes.DEFAULT_TYPE
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if message.chat.type != ChatType.PRIVATE:
 await message.reply_text(tr(user.id, "private_only"))
-return
+    return
 
 raw = " ".join(context.args)  
 interests = [item.strip() for item in raw.split(",") if item.strip()]  
@@ -413,10 +413,10 @@ async def language_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if message.chat.type != ChatType.PRIVATE:
 await message.reply_text(tr(user.id, "private_only"))
-return
+    return
 
 language = context.args[0].lower() if context.args else ""  
 if language not in TEXT:  
@@ -435,7 +435,7 @@ if not user or not message:
 return
 if not TOPICS:
 await message.reply_text(tr(user.id, "no_topics"))
-return
+    return
 
 names = "\n".join(f"• {name}" for name in sorted(TOPICS))  
 result = tr(user.id, "topics", topics=names)  
@@ -447,10 +447,10 @@ async def delete_me_command(update: Update, context: ContextTypes.DEFAULT_TYPE) 
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if message.chat.type != ChatType.PRIVATE:
 await message.reply_text(tr(user.id, "private_only"))
-return
+    return
 
 with db() as conn:  
     conn.execute("DELETE FROM users WHERE user_id = ?", (user.id,))  
@@ -469,10 +469,10 @@ async def report_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if not is_community_group(message.chat_id):
 await message.reply_text(tr(user.id, "need_group"))
-return
+    return
 
 target_id = replied_user(update)  
 if target_id is None:  
@@ -514,10 +514,10 @@ async def block_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 if not is_community_group(message.chat_id):
 await message.reply_text(tr(user.id, "need_group"))
-return
+    return
 
 target_id = replied_user(update)  
 if target_id is None:  
@@ -538,11 +538,11 @@ async def unblock_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return
+    return
 target_id = replied_user(update)
 if target_id is None:
 await message.reply_text(tr(user.id, "reply_required"))
-return
+    return
 
 with db() as conn:  
     conn.execute(  
@@ -558,7 +558,7 @@ update: Update, context: ContextTypes.DEFAULT_TYPE
 message = update.effective_message
 sender = update.effective_user
 if not message or not sender or sender.is_bot or not is_community_group(message.chat_id):
-return
+    return
 
 reply = message.reply_to_message  
 if not reply or not reply.from_user or reply.from_user.is_bot:  
@@ -591,13 +591,13 @@ update: Update, context: ContextTypes.DEFAULT_TYPE
 user = update.effective_user
 message = update.effective_message
 if not user or not message:
-return None, user, message
+    return None, user, message
 if not is_admin(user.id):
 await message.reply_text(tr(user.id, "admin_only"))
-return None, user, message
+    return None, user, message
 if not is_community_group(message.chat_id):
 await message.reply_text(tr(user.id, "need_group"))
-return None, user, message
+    return None, user, message
 
 target_id = replied_user(update)  
 if target_id is None:  
@@ -606,12 +606,12 @@ if target_id is None:
 if target_id == user.id:  
     await message.reply_text(tr(user.id, "cannot_self"))  
     return None, user, message  
-return target_id, user, message
+    return target_id, user, message
 
 async def warn_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 target_id, admin, message = await admin_target(update, context)
 if target_id is None or not admin or not message:
-return
+    return
 reason = " ".join(context.args).strip()[:300]
 with db() as conn:
 conn.execute(
@@ -623,14 +623,14 @@ await message.reply_text(tr(admin.id, "moderated"))
 async def mute_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 target_id, admin, message = await admin_target(update, context)
 if target_id is None or not admin or not message:
-return
+    return
 try:
 minutes = int(context.args[0])
 if not 1 <= minutes <= 10080:
 raise ValueError
 except (IndexError, ValueError):
 await message.reply_text(tr(admin.id, "bad_duration"))
-return
+    return
 
 until = datetime.now(timezone.utc) + timedelta(minutes=minutes)  
 try:  
@@ -648,7 +648,7 @@ except Exception:
 async def unmute_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 target_id, admin, message = await admin_target(update, context)
 if target_id is None or not admin or not message:
-return
+    return
 try:
 await context.bot.restrict_chat_member(
 chat_id=message.chat_id,
@@ -674,7 +674,7 @@ await message.reply_text(tr(admin.id, "moderated"))
 async def ban_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 target_id, admin, message = await admin_target(update, context)
 if target_id is None or not admin or not message:
-return
+    return
 try:
 await context.bot.ban_chat_member(chat_id=message.chat_id, user_id=target_id)
 await message.reply_text(tr(admin.id, "moderated"))
@@ -685,7 +685,7 @@ await message.reply_text(tr(admin.id, "moderated"))
 async def unban_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 target_id, admin, message = await admin_target(update, context)
 if target_id is None or not admin or not message:
-return
+    return
 try:
 await context.bot.unban_chat_member(
 chat_id=message.chat_id, user_id=target_id, only_if_banned=True
