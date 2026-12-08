@@ -307,8 +307,8 @@ def is_community_group(chat_id: int) -> bool:
 
 def replied_user(update: Update) -> Optional[int]:
     message = update.effective_message
-reply = message.reply_to_message if message else None
-    if not reply or not reply.from_user or reply.from_user.is_bot:
+reply = message.reply_to_message if message else None 
+   if not reply or not reply.from_user or reply.from_user.is_bot:
     return None
     return reply.from_user.id
 
