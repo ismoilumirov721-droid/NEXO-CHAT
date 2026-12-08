@@ -54,7 +54,26 @@ def init_db() -> None:
             )
         """)
         conn.commit()
+async def stats_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    user = update.effective_user
+    if user is None or user.id not in ADMIN_IDS:
+        await update.effective_message.reply_text("Bu buyruq faqat adminlar uchun.")
+        return
 
+    with closing(db_connect()) as conn:
+        users_count = conn.execute(
+            "SELECT COUNT(*) FROM users"
+        ).fetchone()[0]
+
+        reports_count = conn.execute(
+            "SELECT COUNT(*) FROM reports"
+        ).fetchone()[0]
+
+    await update.effective_message.reply_text(
+        f"📊 NEXO CHAT STATISTIKASI\n\n"
+        f"👥 Jami a'zolar: {users_count}\n"
+        f"🚨 Shikoyatlar: {reports_count}"
+              )
 
 def save_user(user_id: int, display_name: str = "") -> None:
     created_at = datetime.now(timezone.utc).isoformat()
@@ -316,6 +335,7 @@ def main() -> None:
           
     app.add_handler(CommandHandler("rules", rules_command))
     app.add_handler(CommandHandler("profile", profile_command))
+    app.add_handler(CommandHandler("stats", stats_command))      
     app.add_handler(CommandHandler("setname", setname_command))
     app.add_handler(CommandHandler("setinterests", setinterests_command))
     app.add_handler(CommandHandler("report", report_command))
