@@ -329,9 +329,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await message.reply_text(tr("welcome", get_language(user.id)))
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-user = update.effective_user
-message = update.effective_message
-if user and message:
+    user = update.effective_user
+    message = update.effective_message
+    if user and message:
 await message.reply_text(tr(user.id, "help"))
 
 async def rules_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
