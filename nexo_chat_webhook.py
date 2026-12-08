@@ -72,7 +72,7 @@ async def stats_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     await update.effective_message.reply_text(
         f"📊 NEXO CHAT STATISTIKASI\n\n"
         today_users_count = conn.execute(
-            "SELECT COUNT(*) FROM users WHERE date(created_at) = date('now')"
+       "SELECT COUNT(*) FROM users WHERE date(created_at) = date('now')"
         ).fetchone()[0]       
         f"👥 Jami a'zolar: {users_count}\n"
         f"🆕 Bugun qo'shilganlar: {today_users_count}\n"
