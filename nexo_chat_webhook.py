@@ -60,9 +60,8 @@ def save_user(user_id: int, display_name: str = "") -> None:
     created_at = datetime.now(timezone.utc).isoformat()
     with closing(db_connect()) as conn:
         conn.execute("""
-            INSERT INTO users (user_id, display_name, created_at)
+            INSERT OR IGNORE INTO users (user_id, display_name, created_at)
             VALUES (?, ?, ?)
-            ON CONFLICT(user_id) DO UPDATE SET display_name = excluded.display_name
         """, (user_id, display_name[:60], created_at))
         conn.commit()
 
