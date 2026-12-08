@@ -318,15 +318,15 @@ async def private_only(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bo
     return bool(message and message.chat.type == ChatType.PRIVATE)
 
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None: 
-context: ContextTypes.DEFAULT_TYPE) -> 
-None:
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     user = update.effective_user
-message = update.effective_message
-if not user or not message:
-    return
-ensure_user(user.id)
-        await message.reply_text(tr(user.id, "welcome"))
+    message = update.effective_message
+
+    if not user or not message:
+        return
+
+    ensure_user(user.id)
+    await message.reply_text(tr("welcome", get_language(user.id)))
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 user = update.effective_user
